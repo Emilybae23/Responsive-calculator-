@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Calculator</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .calculator {
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0px 5px 15px rgba(0,0,0,0.3);
+      width: 100%;
+      max-width: 350px;
+      transition: background 0.3s;
+    }
+
+    .display {
+      width: 100%;
+      height: 70px;
+      font-size: 2rem;
+      text-align: right;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      overflow-x: auto;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      padding: 20px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    /* Light Mode */
+    body.light {
+      background: #f4f4f4;
+      color: #222;
+    }
+    .light .calculator {
+      background: #fff;
+    }
+    .light .display {
+      background: #eee;
+      color: #000;
+    }
+    .light button {
+      background: #ddd;
+      color: #000;
+    }
+    .light .btn-operator {
+      background: #f39c12;
+      color: #fff;
+    }
+    .light .btn-clear {
+      background: #e74c3c;
+      color: #fff;
+    }
+    .light .btn-equal {
+      background: #27ae60;
+      color: #fff;
+      grid-column: span 2;
+    }
+
+    /* Dark Mode */
+    body.dark {
+      background: #111;
+      color: #eee;
+    }
+    .dark .calculator {
+      background: #222;
+    }
+    .dark .display {
+      background: #000;
+      color: #0f0;
+    }
+    .dark button {
+      background: #444;
+      color: #fff;
+    }
+    .dark .btn-operator {
+      background: #f39c12;
+      color: #fff;
+    }
+    .dark .btn-clear {
+      background: #e74c3c;
+      color: #fff;
+    }
+    .dark .btn-equal {
+      background: #27ae60;
+      color: #fff;
+      grid-column: span 2;
+    }
+
+    /* Toggle Button */
+    .toggle-theme {
+      margin-bottom: 15px;
+      padding: 10px;
+      border-radius: 8px;
+      background: #666;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      font-size: 1rem;
+    }
+
+    @media (max-width: 480px) {
+      button {
+        padding: 15px;
+        font-size: 1rem;
+      }
+      .display {
+        font-size: 1.5rem;
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body class="dark">
+
+  <div class="calculator">
+    <button class="toggle-theme">🌙 Dark Mode</button>
+    <div class="display" id="display">0</div>
+    <div class="buttons">
+      <button class="btn-clear">C</button>
+      <button class="btn-operator">/</button>
+      <button class="btn-operator">*</button>
+      <button class="btn-operator">-</button>
+
+      <button>7</button>
+      <button>8</button>
+      <button>9</button>
+      <button class="btn-operator">+</button>
+
+      <button>4</button>
+      <button>5</button>
+      <button>6</button>
+      <button>.</button>
+
+      <button>1</button>
+      <button>2</button>
+      <button>3</button>
+      <button class="btn-equal">=</button>
+
+      <button style="grid-column: span 2;">0</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById("display");
+    const buttons = document.querySelectorAll("button");
+    const toggleThemeBtn = document.querySelector(".toggle-theme");
+    let currentInput = "0";
+
+    function updateDisplay() {
+      display.textContent = currentInput;
+    }
+
+    buttons.forEach(button => {
+      button.addEventListener("click", () => {
+        const value = button.textContent;
+
+        if (button.classList.contains("btn-clear")) {
+          currentInput = "0";
+        } else if (button.classList.contains("btn-equal")) {
+          try {
+            currentInput = eval(currentInput).toString();
+          } catch {
+            currentInput = "Error";
+          }
+        } else if (button.classList.contains("btn-operator")) {
+          if (!/[+\-*/]$/.test(currentInput)) {
+            currentInput += value;
+          }
+        } else if (!button.classList.contains("toggle-theme")) {
+          if (currentInput === "0" || currentInput === "Error") {
+            currentInput = value;
+          } else {
+            currentInput += value;
+          }
+        }
+        updateDisplay();
+      });
+    });
+
+    // Toggle theme (Dark/Light)
+    toggleThemeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      document.body.classList.toggle("light");
+      if (document.body.classList.contains("dark")) {
+        toggleThemeBtn.textContent = "🌙 Dark Mode";
+      } else {
+        toggleThemeBtn.textContent = "☀️ Light Mode";
+      }
+    });
+
+    updateDisplay();
+  </script>
+
+</body>
+</html>
